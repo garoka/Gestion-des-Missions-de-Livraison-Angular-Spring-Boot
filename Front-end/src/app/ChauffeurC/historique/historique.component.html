@@ -1,0 +1,89 @@
+<section class="carousel-section" id="screens">
+  <div class="container">
+
+    <!-- En-tête -->
+    <div class="missions-header">
+      <div>
+        <h2 class="missions-title">Historique des Missions</h2>
+        <p class="missions-subtitle">Consulter les missions assignées à ce chauffeur</p>
+        <button class="btn-ghost" (click)="goBack()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Retour
+        </button>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()"
+          placeholder="Rechercher une mission..."
+        />
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="fv-card state-card">
+      <div class="spinner"></div>
+      <div class="fv-card-label">Chargement des missions...</div>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="errorMsg" class="fv-card state-card error">
+      <div class="fv-card-label">{{ errorMsg }}</div>
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="!loading && !errorMsg && filteredMissions.length > 0" class="fv-card state-card success">
+      <div class="fv-card-label">{{ filteredMissions.length }} mission(s) trouvée(s)</div>
+    </div>
+
+    <!-- Tableau -->
+    <div class="table-wrapper" *ngIf="!loading && !errorMsg && filteredMissions.length > 0">
+      <table class="missions-table">
+        <thead>
+          <tr>
+            <th>Mission</th>
+            <th>Destination</th>
+            <th>Type</th>
+            <th>Période</th>
+            <th>État</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let mission of filteredMissions">
+            <td class="cell-name">{{ mission.nomMission }}</td>
+            <td>
+              <span class="fv-pill blue">{{ mission.destination }}</span>
+            </td>
+            <td>
+              <span class="fv-pill dim">{{ mission.type }}</span>
+            </td>
+            <td class="cell-period">
+              {{ mission.dateDebutMission }} <span class="arrow">→</span> {{ mission.dateFinMission }}
+            </td>
+            <td>
+              <span class="fv-pill" [ngClass]="mission.EtatMission ? 'green' : 'orange'">
+                <span class="status-dot"></span>
+                {{ mission.EtatMission ? 'Terminée' : 'En cours' }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty -->
+    <div *ngIf="!loading && !errorMsg && filteredMissions.length === 0" class="fv-card state-card empty">
+      <div class="fv-card-label">Aucune mission trouvée</div>
+      <p class="empty-hint">Ce chauffeur n'a pas encore de missions assignées</p>
+    </div>
+
+  </div>
+</section>

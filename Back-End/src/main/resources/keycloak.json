@@ -1,0 +1,8 @@
+{
+  "realm": "pct-realm",
+  "auth-server-url": "http://localhost:8080",
+  "resource": "pct-client",
+  "credentials": {
+    "secret": "lEUBp9fk7wFhcXaEsNmILLQEL3TC43us"
+  }
+}

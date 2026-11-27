@@ -1,0 +1,159 @@
+/* En-tête */
+.missions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.missions-title { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.missions-subtitle { margin: 4px 0 0; color: #6b7280; font-size: 0.9rem; }
+
+.search-box { position: relative; min-width: 260px; }
+.search-box .search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af;
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  transition: border-color .15s, box-shadow .15s;
+}
+.search-box input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* Tableau */
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #eef0f3;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.missions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.missions-table thead { background: #f9fafb; }
+.missions-table th {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #6b7280;
+  font-weight: 600;
+  border-bottom: 1px solid #eef0f3;
+  white-space: nowrap;
+}
+.missions-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.missions-table tbody tr:last-child td { border-bottom: none; }
+.missions-table tbody tr { transition: background .12s ease; }
+.missions-table tbody tr:hover { background: #fafafa; }
+
+.cell-name { font-weight: 600; color: #111827; }
+.col-actions { text-align: right; }
+
+/* Pills */
+.fv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fv-pill.blue { background: #eef2ff; color: #4338ca; }
+.fv-pill.dim { background: #f3f4f6; color: #4b5563; }
+.fv-pill.green { background: #ecfdf5; color: #047857; }
+.fv-pill.orange { background: #fff7ed; color: #c2410c; }
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.btn-ghost.danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #dc2626;
+  background: transparent;
+  border: 1px solid #fecaca;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: background .15s;
+  cursor: pointer;
+}
+.btn-ghost.danger:hover { background: #fef2f2; }
+.btn-ghost.Cree {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #047857;
+  background: transparent;
+  border: 1px solid #a7f3d0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background .15s;
+  cursor: pointer;
+}
+.btn-ghost.Cree:hover { background: #476859; }
+.btn-blue {
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+.btn-blue:hover {
+  background-color: #2563eb;
+  color: #221b1b;
+}
+.state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 40px 20px;
+  color: #6b7280;
+}
+.state-card.error { color: #dc2626; }
+.state-card.empty svg { color: #9ca3af; }
+.empty-hint { margin: 0; font-size: 0.85rem; color: #9ca3af; }
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid #e5e7eb;
+  border-top-color: #6366f1;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .missions-table th, .missions-table td { padding: 12px; }
+}

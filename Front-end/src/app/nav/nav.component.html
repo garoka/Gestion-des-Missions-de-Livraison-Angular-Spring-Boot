@@ -1,0 +1,86 @@
+<head>
+  <meta charset="UTF-8" />
+  <title>Pharmacie Centrale De Tunisie</title>
+  <!--
+  TemplateMo 622 Clearwave
+  https://templatemo.com/tm-622-clearwave
+  Free for personal and commercial use
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="templatemo-622-clearwave.css" />
+</head>
+<body>
+
+  <!-- ── MOBILE MENU ── -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation">
+    <a routerLink="ListeM">Gestion Des Missions</a>
+    <a routerLink="ListeMAt">Gestion Des Matricules</a>
+    <a routerLink="ListeCh">Gestion Des Chauffeurs</a>
+
+  </div>
+
+  <!-- ── 1. NAV ── -->
+<nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a  class="nav-logo" routerLink="home" >
+        
+        <img src="assets/image/Logo.png" alt="Logo PHCT" class="nav-logo-img">
+          
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a routerLink="ListeM">Gestion Des Missions</a></li>
+        <li> <a routerLink="ListeMAt">Gestion Des Matricules</a></li>
+        <li><a routerLink="ListeCh">Gestion Des Chauffeurs</a></li>
+    
+      </ul>
+      
+      <div class="nav-cta">
+        <div class="notification-wrapper">
+          <button
+            type="button"
+            class="notification-button"
+            [attr.aria-expanded]="notificationsOpen"
+            aria-controls="notificationMenu"
+            aria-label="Notifications"
+            (click)="toggleNotifications()">
+            <span class="notification-icon" aria-hidden="true">&#128276;</span>
+            <span *ngIf="unreadNotificationsCount > 0" class="notification-count">
+              {{ unreadNotificationsCount }}
+            </span>
+          </button>
+          <div *ngIf="notificationsOpen" id="notificationMenu" class="notification-menu">
+            <div class="notification-header">
+              <h2>Notifications</h2>
+              <button
+                type="button"
+                class="mark-read-button"
+                (click)="markNotificationsAsRead()">
+                Tout lire
+              </button>
+            </div>
+            <div *ngIf="notifications.length === 0" class="empty-notifications">
+              Aucune notification
+            </div>
+            <button
+              *ngFor="let notification of notifications"
+              type="button"
+              class="notification-item"
+              [class.unread]="!notification.read"
+              (click)="markNotificationAsRead(notification)">
+              <span class="notification-item-title">{{ notification.title }}</span>
+              <span class="notification-item-message">{{ notification.message }}</span>
+              <span class="notification-item-time">{{ notification.time }}</span>
+            </button>
+          </div>
+        </div>
+     
+        <a routerLink="Sign" class="btn-ghost">Sign in</a>
+        <a  routerLink="Login" class="btn-ghost">Log Out</a>
+
+
+      </div>
+    </div>
+</nav>

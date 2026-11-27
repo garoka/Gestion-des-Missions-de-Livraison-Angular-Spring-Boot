@@ -1,0 +1,95 @@
+
+	<a href="https://front.codes/" class="logo" target="_blank">
+			</a>
+
+	<div class="section">
+    
+		<div class="container">
+      
+			<div class="row full-height justify-content-center">
+        
+				<div class="col-12 text-center align-self-center py-5">
+             <img src="assets/image/Log.png" alt="Logo">
+					<div class="section pb-5 pt-5 pt-sm-2 text-center">
+         
+
+						
+			          	<input class="checkbox" type="checkbox" id="reg-log" name="reg-log"/>
+                  
+			          	<label for="reg-log" class="toggle-switch" >
+			          		
+			          	</label>
+						<div class="card-3d-wrap mx-auto">
+							<div class="card-3d-wrapper">
+								<div class="card-front">
+									<div class="center-wrap">
+										<div class="section text-center">
+    <h4 class="mb-4 pb-3">Log In</h4>
+
+    <div class="form-group">
+        <input type="email" name="logemail" class="form-style" placeholder="Your Email" id="logemail"
+               autocomplete="off" [(ngModel)]="loginData.emailUser">
+        <i class="input-icon uil uil-at"></i>
+    </div>
+
+    <div class="form-group mt-2">
+        <input type="password" name="logpass" class="form-style" placeholder="Your Password" id="logpass"
+               autocomplete="off" [(ngModel)]="loginData.passwordUser">
+        <i class="input-icon uil uil-lock-alt"></i>
+    </div>
+
+    <button type="button" class="btn mt-4" (click)="onLogin()" [disabled]="loginLoading">
+        {{ loginLoading ? 'Connexion...' : 'submit' }}
+    </button>
+
+    <p *ngIf="loginError" class="error text-danger mt-2">{{ loginError }}</p>
+
+    <p class="mb-0 mt-4 text-center"><a href="#0" class="link">Forgot your password?</a></p>
+    </div>
+			      					</div>
+			      				</div>
+					<div class="card-back">
+  <div class="center-wrap">
+    <div class="section text-center">
+     
+
+      <div class="advice-box">
+        <p class="advice-title mb-3">
+          <strong>🔐 Mot de passe oublié ?</strong>
+        </p>
+        
+        <p class="advice-text mb-4">
+          Si vous avez oublié votre mot de passe, ne vous inquiétez pas ! 
+          Veuillez <strong>contacter le directeur</strong> qui pourra vous aider 
+          à réinitialiser votre accès de manière sécurisée.
+        </p>
+
+        <div class="contact-info">
+          <p class="mb-2">
+            <i class="uil uil-envelope"></i> 
+            <strong>Email:</strong>  director&#64;gmail.com
+          </p>
+          <p class="mb-2">
+            <i class="uil uil-phone"></i> 
+            <strong>Téléphone:</strong>  +216 xxxxxxxx
+          </p>
+          <p>
+            <i class="uil uil-building"></i> 
+            <strong>Bureau:</strong> director Location 
+          </p>
+        </div>
+
+        <button class="btn mt-4" (click)="toggleCard()">
+          ← Retour à la connexion
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+			      			</div>
+			      		</div>
+			      	</div>
+		      	</div>
+	      	</div>
+	    </div>
+	</div>

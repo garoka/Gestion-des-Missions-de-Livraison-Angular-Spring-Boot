@@ -1,0 +1,53 @@
+<section class="carousel-section" id="screens">
+  <div class="container">
+    <div class="mission-card">
+      <h2 class="form-title">Ajouter un Chauffeur</h2>
+
+      <form [formGroup]="addChauffeurForm" (ngSubmit)="onSubmit()">
+
+        <div class="row">
+          <div class="form-group col-md-6">
+            <label for="nomChauffeur">Nom :</label>
+            <input id="nomChauffeur" class="form-control" type="text" formControlName="nomChauffeur" placeholder="Nom du chauffeur" />
+            <small class="error-msg" *ngIf="addChauffeurForm.get('nomChauffeur')?.touched && addChauffeurForm.get('nomChauffeur')?.invalid">
+              ⚠️ Le nom est obligatoire.
+            </small>
+          </div>
+
+          <div class="form-group col-md-6">
+            <label for="prenomChauffeur">Prénom :</label>
+            <input id="prenomChauffeur" class="form-control" type="text" formControlName="prenomChauffeur" placeholder="Prénom du chauffeur" />
+            <small class="error-msg" *ngIf="addChauffeurForm.get('prenomChauffeur')?.touched && addChauffeurForm.get('prenomChauffeur')?.invalid">
+              ⚠️ Le prénom est obligatoire.
+            </small>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group col-md-6">
+            <label for="Cin">CIN :</label>
+            <input id="Cin" class="form-control" type="text" formControlName="Cin" placeholder="CIN" />
+            <small class="error-msg" *ngIf="addChauffeurForm.get('Cin')?.touched && addChauffeurForm.get('Cin')?.invalid">
+              ⚠️ Le CIN est obligatoire.
+            </small>
+          </div>
+
+          <div class="form-group col-md-6">
+            <label for="NumeroTelephone">Numéro de téléphone :</label>
+            <input id="NumeroTelephone" class="form-control" type="text" formControlName="NumeroTelephone" placeholder="Numéro de téléphone" />
+            <small class="error-msg" *ngIf="addChauffeurForm.get('NumeroTelephone')?.touched && addChauffeurForm.get('NumeroTelephone')?.invalid">
+              ⚠️ Le numéro est obligatoire.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" [disabled]="addChauffeurForm.invalid">
+            Ajouter
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</section>

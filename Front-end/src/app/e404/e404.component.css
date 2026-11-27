@@ -1,0 +1,71 @@
+.button-34 {
+  background-color: #5a5a5a;
+  border-radius: 100px;
+  padding: 8px 20px;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.button-33 {
+  background-color: #c78049;
+  border-radius: 100px;
+  padding: 8px 20px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.button-33:hover {
+  transform: scale(1.05);
+}
+.btn-top {
+  position: absolute;
+  bottom: 30px;
+  display: flex;
+  gap: 10px;
+}
+.pp {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.pp input {
+  width: 80%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  text-align: center;
+}
+.title {
+  position: absolute;
+  top: 40px;
+  font-size: 2rem;
+  font-weight: bold;
+  font-style: italic;
+  color: #6c4637;
+}
+.carte {
+  width: 100%;
+  max-width: 1000px;
+  height: 500px;
+  border-radius: 300px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  position: relative;
+    top:40px;  
+  left: 130px;
+  background-image: url("404.gif");
+  background-size: cover;
+  background-position: center;
+
+  box-shadow: 0 4px 10px rgba(62, 62, 62, 0.3);
+}
+
+

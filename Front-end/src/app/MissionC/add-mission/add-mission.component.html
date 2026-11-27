@@ -1,0 +1,107 @@
+<section class="carousel-section" id="screens">
+  <div class="container">
+    <div class="mission-card">
+      <h2 class="form-title">Création d'une mission</h2>
+
+      <form [formGroup]="addMissionForm" (ngSubmit)="onSubmit()">
+
+        <div class="row">
+          <div class="form-group col-md-6">
+            <label>Nom Mission :</label>
+            <input class="form-control" type="text" formControlName="nomMission" placeholder="Nom de la mission" />
+            <small class="error-msg" *ngIf="addMissionForm.get('nomMission')?.touched && addMissionForm.get('nomMission')?.invalid">
+              ⚠️ Le nom de la mission est obligatoire.
+            </small>
+          </div>
+
+          <div class="form-group col-md-6">
+            <label>Destination :</label>
+            <select class="form-control" formControlName="destination">
+              <option value="" disabled selected>-- Choisir une destination --</option>
+              <option *ngFor="let ville of villesTunisiennes" [value]="ville">
+                {{ ville }}
+              </option>
+            </select>
+            <small class="error-msg" *ngIf="addMissionForm.get('destination')?.touched && addMissionForm.get('destination')?.invalid">
+              ⚠️ La destination est obligatoire.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description :</label>
+          <textarea class="form-control" rows="3" formControlName="descriptionMission" placeholder="Description de la mission"></textarea>
+          <small class="error-msg" *ngIf="addMissionForm.get('descriptionMission')?.touched && addMissionForm.get('descriptionMission')?.invalid">
+            ⚠️ La description est obligatoire.
+          </small>
+        </div>
+
+        <div class="row">
+          <div class="form-group col-md-6">
+            <label>Date Début :</label>
+            <input class="form-control" type="date" formControlName="dateDebutMission" />
+            <small class="error-msg" *ngIf="addMissionForm.get('dateDebutMission')?.touched && addMissionForm.get('dateDebutMission')?.invalid">
+              ⚠️ La date de début est obligatoire.
+            </small>
+          </div>
+
+          <div class="form-group col-md-6">
+            <label>Date Fin :</label>
+            <input class="form-control" type="date" formControlName="dateFinMission" />
+            <small class="error-msg" *ngIf="addMissionForm.get('dateFinMission')?.touched && addMissionForm.get('dateFinMission')?.invalid">
+              ⚠️ La date de fin est obligatoire.
+            </small>
+          </div>
+        </div>
+        <div *ngIf="addMissionForm.hasError('dateInvalide')">
+  La date de fin doit être après la date de début.
+</div>
+
+        <div class="row">
+          <div class="form-group col-md-4">
+            <label>Plan :</label>
+ <select class="form-control" formControlName="Plan">
+              <option value="" disabled selected>-- Choisir un Plan --</option>
+              <option *ngFor="let Plan of plans" [value]="Plan">
+                {{ Plan }}
+              </option>
+            </select>            <small class="error-msg" *ngIf="addMissionForm.get('Plan')?.touched && addMissionForm.get('Plan')?.invalid">
+              ⚠️ Le plan est obligatoire.
+            </small>
+          </div>
+
+          <div class="form-group col-md-4">
+            <label>Product :</label>
+ <select class="form-control" formControlName="product">
+              <option value="" disabled selected>-- Choisir une Product --</option>
+              <option *ngFor="let product of products" [value]="product">
+                {{ product }}
+              </option>
+            </select>            <small class="error-msg" *ngIf="addMissionForm.get('product')?.touched && addMissionForm.get('product')?.invalid">
+              ⚠️ Le produit est obligatoire.
+            </small>
+          </div>
+
+          <div class="form-group col-md-4">
+            <label>Type :</label>
+ <select class="form-control" formControlName="type">
+              <option value="" disabled selected>-- Choisir une Type --</option>
+              <option *ngFor="let type of types" [value]="type">
+                {{ type }}
+              </option>
+            </select>            <small class="error-msg" *ngIf="addMissionForm.get('type')?.touched && addMissionForm.get('type')?.invalid">
+              ⚠️ Le type est obligatoire.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" [disabled]="addMissionForm.invalid">
+            Ajouter
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</section>

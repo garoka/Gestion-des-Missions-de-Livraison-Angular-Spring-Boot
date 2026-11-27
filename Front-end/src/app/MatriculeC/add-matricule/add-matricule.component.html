@@ -1,0 +1,35 @@
+<section class="carousel-section" id="screens">
+  <div class="container">
+    <div class="mission-card">
+      <h2 class="form-title">Création d'un matricule</h2>
+
+      <form [formGroup]="addMatriculeForm" (ngSubmit)="onSubmit()">
+
+        <div class="row">
+          <div class="form-group col-md-6">
+            <label>Nom :</label>
+            <input class="form-control" type="text" formControlName="matricule" placeholder="Nom" />
+            <small class="error-msg" *ngIf="addMatriculeForm.get('matricule')?.touched && addMatriculeForm.get('matricule')?.invalid">
+              ⚠️ Le nom est obligatoire.
+            </small>
+          </div>
+
+          <div class="form-group col-md-6">
+            <label>Code Série :</label>
+            <input class="form-control" type="text" formControlName="CodeSerie" placeholder="Code Série" />
+            <small class="error-msg" *ngIf="addMatriculeForm.get('CodeSerie')?.touched && addMatriculeForm.get('CodeSerie')?.invalid">
+              ⚠️ Le code série est obligatoire.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" [disabled]="addMatriculeForm.invalid">
+            Ajouter
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</section>

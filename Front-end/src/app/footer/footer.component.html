@@ -1,0 +1,273 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Footer Component</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #141414;
+    --border: #222;
+    --text-primary: #f5f0e8;
+    --text-muted: #888;
+    --accent: #c8a96e;
+    --accent-dim: rgba(200, 169, 110, 0.12);
+  }
+
+  body {
+    background: #1a1a2e;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .page-demo {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ─────────────────────────────────────── */
+  .footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  /* TOP BAND */
+  .footer__top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding: 4rem 5%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-brand__logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand__logo span {
+    color: var(--accent);
+  }
+
+  .footer-brand__tagline {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 26ch;
+    margin-bottom: 1.8rem;
+  }
+
+  /* Nav columns */
+  .footer-nav__title {
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 1.4rem;
+  }
+
+  .footer-nav__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-nav__list a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    position: relative;
+    transition: color 0.2s;
+  }
+
+  .footer-nav__list a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  .footer-nav__list a:hover { color: var(--text-primary); }
+  .footer-nav__list a:hover::after { width: 100%; }
+
+  /* ── BANDE MOTIVATION (remplace la newsletter) ──── */
+  .footer__motivation {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 2.4rem 5%;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, rgba(200,169,110,0.06), transparent);
+  }
+
+  .motivation__icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 1.3rem;
+  }
+
+  .motivation__text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+
+  .motivation__text p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+
+  .motivation__text span.highlight {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* BOTTOM BAR */
+  .footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 5%;
+    gap: 1rem;
+  }
+
+  .footer__copy {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .footer__legal {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer__legal a {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer__legal a:hover { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .footer__top {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 600px) {
+    .footer__top { grid-template-columns: 1fr; padding: 3rem 6%; }
+    .footer-brand { grid-column: auto; }
+    .footer__motivation { flex-direction: column; align-items: flex-start; padding: 1.8rem 6%; }
+    .footer__bottom { flex-direction: column; text-align: center; padding: 1.4rem 6%; }
+    .footer__legal { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER COMPONENT
+══════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+
+  <!-- TOP: brand + nav columns -->
+  <div class="footer__top">
+
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="footer-brand__logo">Pharmacie Centrale De Tunise <span>.</span></div>
+      <p class="footer-brand__tagline">
+        Chaque trajet compte. Merci de faire rouler notre flotte avec professionnalisme.
+      </p>
+    </div>
+
+    <!-- Nav -->
+    <div class="footer-nav">
+      <div class="footer-nav__title">Navigation</div>
+      <ul class="footer-nav__list">
+        <li><a routerLink="ListeM">Missions</a></li>
+        <li><a routerLink="ListeCh">Chauffeurs</a></li>
+        <li><a routerLink="ListeMAt">Matricules</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-nav">
+      <div class="footer-nav__title">Ressources</div>
+      <ul class="footer-nav__list">
+        <li><a >Guide du chauffeur</a></li>
+        <li><a >Sécurité routière</a></li>
+        <li><a >Support</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-nav">
+      <div class="footer-nav__title">Équipe</div>
+      <ul class="footer-nav__list">
+        <li><a >Contacter RH</a></li>
+        <li><a>Planning</a></li>
+        <li><a >Signaler un incident</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Bande motivation -->
+  <div class="footer__motivation">
+    <div class="motivation__icon">★</div>
+    <div class="motivation__text">
+      <h3>Bravo à toute l'équipe</h3>
+      <p>
+        Grâce à votre engagement quotidien, notre flotte a parcouru
+        <span class="highlight">12 400 km</span> ce mois-ci sans incident.
+        Continuez ainsi, chaque trajet fait la différence.
+      </p>
+    </div>
+  </div>
+
+  <!-- BOTTOM bar -->
+  <div class="footer__bottom">
+    <p class="footer__copy">© 2026 FleetTrack. Tous droits réservés.</p>
+    <ul class="footer__legal">
+      <li><a >Politique de confidentialité</a></li>
+      <li><a >Conditions d'utilisation</a></li>
+      <li><a >Aide</a></li>
+    </ul>
+  </div>
+
+</footer>
